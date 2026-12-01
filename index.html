@@ -147,7 +147,7 @@ const phi4=z=>z>=0?0.5+tab(z):0.5-tab(z);
 const store={get(){try{return JSON.parse(localStorage.getItem('qm_stats')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('qm_stats',JSON.stringify(o))}catch(e){}}};
 let mem={};
 function record(id,ok){const s=Object.keys(mem).length?mem:store.get();s[id]=s[id]||{ok:0,tot:0};s[id].tot++;if(ok)s[id].ok++;mem=s;store.set(s);schedulePush()}
-const SYNC={url:'https://dfnpwksjatsafrmiudyg.supabase.co',key:'sb_publishable_GqtmtBuYpyqPx1dyHf3NYg_iBnf2wEc'};
+const SYNC={url:'https://rbekmmnsbwuupyeradmz.supabase.co',key:'sb_publishable_F15JACxKk1nZIiwRUfJS6g_YObJUj2Z'};
 const lsx={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const sync={code:lsx.get('qm_code')||'',dev:lsx.get('qm_dev')||'',others:(()=>{try{return JSON.parse(lsx.get('qm_others')||'{}')}catch(e){return{}}})(),last:+lsx.get('qm_last')||0,reset:+lsx.get('qm_reset')||0,busy:false,again:false,err:'',t:null};
 if(!sync.dev){sync.dev=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);lsx.set('qm_dev',sync.dev)}
